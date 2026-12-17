@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adiel Zinio Putra Saragih — Mahasiswa Teknik Informatika &amp; Pengembang Web</title>
+
+  <!-- Google Fonts: Barlow Condensed (Judul Editorial), Cormorant Garamond (Monogram), Plus Jakarta Sans (Teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Devicon CSS (Logo Asli Tools & Teknologi) -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0b0d',
+            surface: '#131518',
+            surfaceLight: '#181b20',
+            muted: '#8e95a3',
+            offwhite: '#f4f5f7',
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0a0b0d;
+      color: #f4f5f7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Efek cahaya ambient lembut pada bagian Hero */
+    .hero-ambient {
+      background: radial-gradient(circle at 74% 32%, rgba(226, 232, 240, 0.08) 0%, rgba(10, 11, 13, 0) 56%);
+    }
+
+    /* Efek kilau metalik diagonal untuk banner kontak bawah */
+    .metallic-banner {
+      background: linear-gradient(
+        118deg,
+        #111317 0%,
+        #191d24 24%,
+        #4b5563 34%,
+        #9ca3af 38%,
+        #262b35 46%,
+        #13161b 66%,
+        #0e1014 100%
+      );
+    }
+
+    /* Tombol pill putih/perak modern */
+    .btn-silver {
+      background: linear-gradient(135deg, #ffffff 0%, #e5e7eb 60%, #c7cdd6 100%);
+      color: #0a0b0d;
+    }
+    .btn-silver:hover {
+      background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 60%, #d1d5db 100%);
+      transform: translateY(-1px);
+    }
+
+    /* Kartu gelap editorial dengan border halus 1px */
+    .editorial-card {
+      background-color: #131518;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background-color 0.3s ease;
+    }
+    .editorial-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Pola grid halus untuk placeholder slot gambar */
+    .slot-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* Scrollbar minimalis */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0b0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #22262e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-white/20 selection:text-white">
+
+  <!-- =========================================================
+       1. NAVIGASI ATAS (STICKY NAVBAR)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#0a0b0d]/85 border-b border-white/[0.06]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Kiri: Brand Serif "Yel's Porto" -->
+      <a href="#beranda" class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-offwhite hover:opacity-80 transition whitespace-nowrap">
+        Yel's Porto
+      </a>
+
+      <!-- Tengah: Tautan Navigasi (Desktop) -->
+      <nav class="hidden md:flex items-center gap-9 text-xs tracking-[0.18em] text-muted font-medium">
+        <a href="#cyber-tools" class="hover:text-offwhite transition">CYBER TOOLS</a>
+        <a href="#karya" class="hover:text-offwhite transition">WEBDEV &amp; ML</a>
+        <a href="#keahlian" class="hover:text-offwhite transition">KEAHLIAN</a>
+        <a href="#tentang" class="hover:text-offwhite transition">TENTANG</a>
+        <a href="#kontak" class="hover:text-offwhite transition">KONTAK</a>
+      </nav>
+
+      <!-- Kanan: Tombol Pill Putih + Tombol Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://wa.me/6285936552662"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-silver px-4 sm:px-5 py-2.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-[0.12em] uppercase inline-flex items-center gap-1.5 transition shadow-sm"
+        >
+          <span>HUBUNGI SAYA</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Buka Navigasi"
+          class="md:hidden p-2.5 rounded-xl border border-white/10 text-offwhite hover:bg-white/5 transition"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Navigasi Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.08] bg-[#101216] px-6 py-5">
+      <div class="flex flex-col gap-4 text-xs tracking-[0.18em] text-muted font-medium">
+        <a href="#cyber-tools" class="mobile-nav-link py-1 hover:text-offwhite transition">CYBER TOOLS</a>
+        <a href="#karya" class="mobile-nav-link py-1 hover:text-offwhite transition">WEBDEV &amp; ML</a>
+        <a href="#keahlian" class="mobile-nav-link py-1 hover:text-offwhite transition">KEAHLIAN</a>
+        <a href="#tentang" class="mobile-nav-link py-1 hover:text-offwhite transition">TENTANG</a>
+        <a href="#kontak" class="mobile-nav-link py-1 hover:text-offwhite transition">KONTAK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="beranda" class="max-w-6xl mx-auto px-5 sm:px-8">
+
+    <!-- =========================================================
+         2. BAGIAN HERO (PROFIL UTAMA)
+         ========================================================= -->
+    <section id="tentang" class="relative pt-12 pb-16 sm:pt-16 sm:pb-20 hero-ambient scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Kolom Kiri: Teks Pengenalan -->
+        <div class="lg:col-span-7 z-10">
+          <p class="text-[11px] sm:text-xs tracking-[0.22em] text-muted uppercase mb-4">
+            MAHASISWA TEKNIK INFORMATIKA &bull; UNIVERSITAS SRIWIJAYA &bull; GPA 3.63
+          </p>
+
+          <h1 class="font-display font-bold text-5xl sm:text-7xl md:text-[5.2rem] lg:text-[5.8rem] leading-[0.88] tracking-tight text-offwhite uppercase">
+            ADIEL ZINIO<br />
+            <span class="bg-gradient-to-b from-white via-gray-200 to-gray-500 bg-clip-text text-transparent">
+              PUTRA SARAGIH
+            </span>
+          </h1>
+
+          <p class="mt-6 text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+            Mahasiswa Teknik Informatika yang berfokus pada <span class="text-offwhite/90">keamanan siber (cyber security)</span> dan jaringan komputer, serta pengembangan solusi <span class="text-offwhite/90">Machine Learning</span>, aplikasi web modern, dan manajemen basis data.
+          </p>
+
+          <!-- Tombol Aksi Hero -->
+          <div class="mt-8 flex flex-wrap items-center gap-5">
+            <a href="#karya" class="btn-silver px-6 py-3.5 rounded-full text-xs font-semibold tracking-[0.14em] uppercase inline-flex items-center gap-2 transition">
+              <span>LIHAT KARYA</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+
+            <!-- GANTI LINK CV DI SINI: Arahkan href ke file PDF CV kamu, misal "assets/CV-Adiel-Saragih.pdf" -->
+            <a
+              href="assets/CV-Adiel-Saragih.pdf"
+              download="CV-Adiel-Saragih.pdf"
+              class="px-2 py-2 text-xs font-medium tracking-[0.14em] uppercase text-muted hover:text-offwhite inline-flex items-center gap-2 transition"
+            >
+              <span>UNDUH CV</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Slot Foto Profil Monokrom + Badge Kolaborasi -->
+        <div class="lg:col-span-5 relative flex flex-col items-center lg:items-end">
+          <div class="relative w-full max-w-sm aspect-[4/5] rounded-2xl overflow-hidden editorial-card">
+            <!-- GANTI FOTO PROFIL DI SINI:
+                 Simpan foto profil kamu di folder "assets/profil.jpg" (atau ubah path src di bawah).
+                 Foto akan otomatis tampil monokrom (grayscale) dengan gradasi lembut ke latar gelap. -->
+            <img
+              src="assets/profil.jpg"
+              alt="Foto Profil Adiel Zinio Putra Saragih"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('profil-fallback').classList.remove('hidden');"
+            />
+
+            <!-- Tampilan Placeholder Otomatis (jika file assets/profil.jpg belum ditambahkan) -->
+            <div id="profil-fallback" class="hidden absolute inset-0 slot-grid-bg flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#171a20] via-[#12151a] to-[#0a0b0d]">
+              <div class="w-24 h-24 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center mb-4">
+                <span class="font-serif text-4xl text-offwhite/90">AS</span>
+              </div>
+              <p class="text-xs font-medium tracking-[0.16em] uppercase text-offwhite/85">Slot Foto Profil</p>
+              <p class="mt-1.5 text-[11px] text-muted max-w-[220px] leading-relaxed">
+                Tambahkan foto kamu di <code class="text-gray-300">assets/profil.jpg</code> untuk menampilkan potret monokrom di sini.
+              </p>
+            </div>
+
+            <!-- Gradasi lembut di bagian bawah foto agar menyatu dengan latar belakang -->
+            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0a0b0d] via-[#0a0b0d]/60 to-transparent pointer-events-none"></div>
+          </div>
+
+          <!-- Badge Kanan Bawah -->
+          <div class="mt-4 lg:mt-0 lg:absolute lg:-bottom-4 lg:-right-2 bg-[#131518]/95 backdrop-blur-md border border-white/10 rounded-xl px-4 py-3 shadow-xl flex items-center gap-3">
+            <div class="text-right">
+              <p class="text-[10px] tracking-[0.2em] text-muted uppercase">TERBUKA UNTUK</p>
+              <p class="font-display font-bold text-2xl tracking-wide text-offwhite leading-none mt-0.5">KOLABORASI</p>
+              <a href="#kontak" class="text-[10px] tracking-[0.14em] text-muted hover:text-offwhite uppercase inline-flex items-center gap-1 mt-1 transition">
+                <span>PROYEK</span>
+                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+            <!-- Aksen bintang 4-titik halus -->
+            <svg class="w-5 h-5 text-gray-200 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. RINGKASAN STATISTIK (3 KOLOM)
+         ========================================================= -->
+    <section class="my-8">
+      <div class="editorial-card rounded-2xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+        <div class="p-6 sm:p-7 flex flex-col items-center text-center">
+          <i data-lucide="database" class="w-4 h-4 text-muted mb-3"></i>
+          <span class="font-display font-bold text-4xl sm:text-5xl tracking-wide text-offwhite">1 Juta+</span>
+          <span class="mt-1 text-[10px] tracking-[0.16em] text-muted uppercase">Baris Data Terkelola</span>
+        </div>
+
+        <div class="p-6 sm:p-7 flex flex-col items-center text-center">
+          <i data-lucide="folder-git-2" class="w-4 h-4 text-muted mb-3"></i>
+          <span class="font-display font-bold text-4xl sm:text-5xl tracking-wide text-offwhite">3+</span>
+          <span class="mt-1 text-[10px] tracking-[0.16em] text-muted uppercase">Proyek Teknis Utama</span>
+        </div>
+
+        <div class="p-6 sm:p-7 flex flex-col items-center text-center">
+          <i data-lucide="cpu" class="w-4 h-4 text-muted mb-3"></i>
+          <span class="font-display font-bold text-4xl sm:text-5xl tracking-wide text-offwhite">10+</span>
+          <span class="mt-1 text-[10px] tracking-[0.16em] text-muted uppercase">Tools &amp; Teknologi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. GALERI FOTO CYBER TOOLS (KOLASE ACAK / ASIMETRIS)
+         ========================================================= -->
+    <section id="cyber-tools" class="py-14 sm:py-16 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+        <div>
+          <p class="text-[10px] tracking-[0.22em] text-muted uppercase mb-2">
+            DOKUMENTASI VISUAL &bull; PENGUJIAN WEB BERIZIN
+          </p>
+          <h2 class="text-xs sm:text-sm tracking-[0.22em] text-offwhite uppercase font-semibold">
+            GALERI PENGGUNAAN TOOLS CYBER
+          </h2>
+        </div>
+        <span class="text-[11px] tracking-[0.16em] text-muted uppercase">
+          KLIK FOTO UNTUK MEMPERBESAR
+        </span>
+      </div>
+
+      <p class="text-xs sm:text-sm text-muted max-w-2xl leading-relaxed mb-10">
+        Dokumentasi penggunaan perangkat pengujian keamanan web (<span class="font-mono text-offwhite/90">xray</span>, <span class="font-mono text-offwhite/90">ffuf</span>, <span class="font-mono text-offwhite/90">sqlmap</span>, dan <span class="font-mono text-offwhite/90">sqli-pro</span>) pada lingkungan uji dan target berizin.
+      </p>
+
+      <!-- Layout Kolase Asimetris / Staggered (4 Screenshot Asli) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 items-start">
+
+        <!-- FOTO 1: xray -->
+        <article
+          data-lightbox-title="xray — Web Vulnerability Scanner"
+          data-lightbox-desc="Pemindaian webscan dengan plugin aktif (dirscan, path-traversal, xxe, xss, sqldet, ssrf) serta output laporan HTML."
+          data-lightbox-src="assets/cyber-xray.png"
+          class="gallery-card editorial-card rounded-2xl overflow-hidden md:col-span-7 md:-rotate-1 hover:rotate-0 hover:-translate-y-1 hover:shadow-2xl cursor-pointer group"
+        >
+          <div class="px-4 py-2.5 flex items-center justify-between border-b border-white/[0.06] bg-[#13161b]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/10"></span>
+            </div>
+            <span class="text-[10px] font-mono text-muted">01 &bull; xray_windows_amd64</span>
+          </div>
+
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#050608] p-2">
+            <img
+              src="assets/cyber-xray.png"
+              alt="Tangkapan layar penggunaan tool xray"
+              class="w-full h-full object-contain transition duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
+
+          <div class="p-5 flex items-start justify-between gap-4 border-t border-white/[0.06]">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h3 class="font-mono text-sm font-semibold text-offwhite">xray</h3>
+                <span class="text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-muted">Scanner</span>
+              </div>
+              <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                Pemindaian kerentanan web menggunakan modul aktif dan pembuatan laporan HTML otomatis.
+              </p>
+            </div>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-muted group-hover:text-offwhite shrink-0 mt-1 transition"></i>
+          </div>
+        </article>
+
+        <!-- FOTO 2: ffuf -->
+        <article
+          data-lightbox-title="ffuf — Web Fuzzer"
+          data-lightbox-desc="Fuzzing endpoint dan direktori web dengan wordlist custom serta pemantauan status respons HTTP (403/200/301)."
+          data-lightbox-src="assets/cyber-ffuf.png"
+          class="gallery-card editorial-card rounded-2xl overflow-hidden md:col-span-5 md:mt-12 md:rotate-2 hover:rotate-0 hover:-translate-y-1 hover:shadow-2xl cursor-pointer group"
+        >
+          <div class="px-4 py-2.5 flex items-center justify-between border-b border-white/[0.06] bg-[#13161b]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/10"></span>
+            </div>
+            <span class="text-[10px] font-mono text-muted">02 &bull; ffuf v2.3.0</span>
+          </div>
+
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#050608] p-2">
+            <img
+              src="assets/cyber-ffuf.png"
+              alt="Tangkapan layar penggunaan tool ffuf"
+              class="w-full h-full object-contain transition duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
+
+          <div class="p-5 flex items-start justify-between gap-4 border-t border-white/[0.06]">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h3 class="font-mono text-sm font-semibold text-offwhite">ffuf</h3>
+                <span class="text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-muted">Fuzzing</span>
+              </div>
+              <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                Enumerasi direktori dan path endpoint berbasis wordlist dengan filter kode status HTTP.
+              </p>
+            </div>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-muted group-hover:text-offwhite shrink-0 mt-1 transition"></i>
+          </div>
+        </article>
+
+        <!-- FOTO 3: sqlmap -->
+        <article
+          data-lightbox-title="sqlmap — Automated SQL Injection Testing"
+          data-lightbox-desc="Pengujian kestabilan respons server (HTTP 403/WAF) serta pemeriksaan heuristik parameter GET."
+          data-lightbox-src="assets/cyber-sqlmap.png"
+          class="gallery-card editorial-card rounded-2xl overflow-hidden md:col-span-5 md:-mt-4 md:rotate-1 hover:rotate-0 hover:-translate-y-1 hover:shadow-2xl cursor-pointer group"
+        >
+          <div class="px-4 py-2.5 flex items-center justify-between border-b border-white/[0.06] bg-[#13161b]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/10"></span>
+            </div>
+            <span class="text-[10px] font-mono text-muted">03 &bull; sqlmap</span>
+          </div>
+
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#050608] p-2">
+            <img
+              src="assets/cyber-sqlmap.png"
+              alt="Tangkapan layar penggunaan tool sqlmap"
+              class="w-full h-full object-contain transition duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
+
+          <div class="p-5 flex items-start justify-between gap-4 border-t border-white/[0.06]">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h3 class="font-mono text-sm font-semibold text-offwhite">sqlmap</h3>
+                <span class="text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-muted">SQLi Testing</span>
+              </div>
+              <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                Uji heuristik parameter GET, pengamatan respons HTTP 403, dan analisis kestabilan target.
+              </p>
+            </div>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-muted group-hover:text-offwhite shrink-0 mt-1 transition"></i>
+          </div>
+        </article>
+
+        <!-- FOTO 4: sqli-pro -->
+        <article
+          data-lightbox-title="sqli-pro — Targeted SQL Injection Checker"
+          data-lightbox-desc="Pengecekan parameter URL dengan metode UNION-based dan string-based untuk mengamati respons error/query dari sisi server."
+          data-lightbox-src="assets/cyber-sqli-pro.png"
+          class="gallery-card editorial-card rounded-2xl overflow-hidden md:col-span-7 md:mt-6 md:-rotate-1 hover:rotate-0 hover:-translate-y-1 hover:shadow-2xl cursor-pointer group"
+        >
+          <div class="px-4 py-2.5 flex items-center justify-between border-b border-white/[0.06] bg-[#13161b]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/10"></span>
+            </div>
+            <span class="text-[10px] font-mono text-muted">04 &bull; sqli-pro</span>
+          </div>
+
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#050608] p-2">
+            <img
+              src="assets/cyber-sqli-pro.png"
+              alt="Tangkapan layar penggunaan tool sqli-pro"
+              class="w-full h-full object-contain transition duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
+
+          <div class="p-5 flex items-start justify-between gap-4 border-t border-white/[0.06]">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h3 class="font-mono text-sm font-semibold text-offwhite">sqli-pro</h3>
+                <span class="text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-muted">SQLi Utility</span>
+              </div>
+              <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                Pengujian parameter URL menggunakan pendekatan UNION-based dan string-based check.
+              </p>
+            </div>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-muted group-hover:text-offwhite shrink-0 mt-1 transition"></i>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PENGALAMAN WEBDEV, ML & BASIS DATA (NON-CYBER)
+         ========================================================= -->
+    <section id="karya" class="py-14 sm:py-16 scroll-mt-20 border-t border-white/[0.07]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+        <div>
+          <p class="text-[10px] tracking-[0.22em] text-muted uppercase mb-2">
+            NON-CYBER &bull; PENGEMBANGAN &amp; DATA
+          </p>
+          <h2 class="text-xs sm:text-sm tracking-[0.22em] text-offwhite uppercase font-semibold">
+            PENGALAMAN WEBDEV, ML &amp; BASIS DATA
+          </h2>
+        </div>
+        <!-- GANTI USERNAME GITHUB DI SINI -->
+        <a
+          href="https://github.com/yels06"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[11px] tracking-[0.18em] text-muted hover:text-offwhite uppercase inline-flex items-center gap-1.5 transition"
+        >
+          <span>LIHAT REPOSITORI GITHUB</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+        <!-- ================= PROYEK 1 ================= -->
+        <article class="editorial-card project-card rounded-2xl overflow-hidden flex flex-col justify-between h-full group">
+          <!-- Bingkai Browser 19:10 untuk Foto Hasil Web -->
+          <div class="bg-[#0e1014] border-b border-white/[0.07]">
+            <!-- Baris atas bingkai browser -->
+            <div class="px-3.5 py-2.5 flex items-center justify-between border-b border-white/[0.06] bg-[#13161b]">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/10"></span>
+              </div>
+              <span class="text-[10px] font-mono text-muted truncate max-w-[160px]">neoguard-analytics</span>
+            </div>
+
+            <!-- Slot Gambar 19:10 (tanpa crop) -->
+            <div class="relative aspect-[19/10] w-full overflow-hidden bg-white">
+              <!-- GANTI FOTO HASIL WEB DI SINI: Simpan screenshot web di assets/proyek-1.png -->
+              <img
+                src="assets/proyek-1.png"
+                alt="Tangkapan Layar NeoGuard Analytics"
+                class="w-full h-full object-contain object-center transition duration-500 group-hover:scale-[1.02]"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <!-- Fallback Placeholder jika file belum ada -->
+              <div class="hidden absolute inset-0 slot-grid-bg bg-[#101216] flex flex-col items-center justify-center p-4 text-center">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-2.5">
+                  <i data-lucide="image" class="w-5 h-5 text-muted"></i>
+                </div>
+                <p class="text-xs font-medium text-offwhite/85">Slot Foto Hasil Web</p>
+                <p class="mt-1 text-[11px] font-mono text-muted">assets/proyek-1.png</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Informasi Proyek -->
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div>
+              <h3 class="text-lg font-semibold text-offwhite leading-snug group-hover:text-white transition">
+                NeoGuard Analytics
+              </h3>
+              <p class="mt-2 text-xs text-muted leading-relaxed line-clamp-2">
+                Dashboard web interaktif untuk prediksi dan klasterisasi risiko mortalitas neonatal berbasis Machine Learning (Python, Streamlit, Vite).
+              </p>
+            </div>
+
+            <div class="flex items-end justify-between gap-3 pt-2 border-t border-white/[0.06]">
+              <p class="text-[10px] tracking-[0.14em] text-muted uppercase">
+                WEB DASHBOARD &bull; MACHINE LEARNING
+              </p>
+              <!-- GANTI LINK REPO/DEMO PROYEK 1 DI SINI -->
+              <a
+                href="https://github.com/yels06"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Buka Proyek NeoGuard Analytics"
+                class="w-9 h-9 rounded-full border border-white/15 group-hover:border-white/40 group-hover:bg-white/10 flex items-center justify-center shrink-0 transition"
+              >
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-offwhite"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================= PROYEK 2 ================= -->
+        <article class="editorial-card project-card rounded-2xl overflow-hidden flex flex-col justify-between h-full group">
+          <!-- Bingkai Browser 19:10 untuk Foto Hasil Web -->
+          <div class="bg-[#0e1014] border-b border-white/[0.07]">
+            <div class="px-3.5 py-2.5 flex items-center justify-between border-b border-white/[0.06] bg-[#13161b]">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/10"></span>
+              </div>
+              <span class="text-[10px] font-mono text-muted truncate max-w-[160px]">gymbrut-admin</span>
+            </div>
+
+            <!-- Slot Gambar 19:10 (tanpa crop) -->
+            <div class="relative aspect-[19/10] w-full overflow-hidden bg-white">
+              <!-- GANTI FOTO HASIL WEB DI SINI: Screenshot web di assets/Screenshot 2026-12-17 205008.png -->
+              <img
+                src="assets/Screenshot 2026-12-17 205008.png"
+                alt="Tangkapan Layar GymBrut Admin Panel"
+                class="w-full h-full object-contain object-center transition duration-500 group-hover:scale-[1.02]"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <!-- Fallback Placeholder jika file belum ada -->
+              <div class="hidden absolute inset-0 slot-grid-bg bg-[#101216] flex flex-col items-center justify-center p-4 text-center">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-2.5">
+                  <i data-lucide="image" class="w-5 h-5 text-muted"></i>
+                </div>
+                <p class="text-xs font-medium text-offwhite/85">Slot Foto Hasil Web</p>
+                <p class="mt-1 text-[11px] font-mono text-muted">assets/Screenshot 2026-12-17 205008.png</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Informasi Proyek -->
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div>
+              <h3 class="text-lg font-semibold text-offwhite leading-snug group-hover:text-white transition">
+                GymBrut Admin Panel
+              </h3>
+              <p class="mt-2 text-xs text-muted leading-relaxed line-clamp-2">
+                Aplikasi web panel admin untuk pengelolaan operasional gym, mencakup manajemen member, membership aktif, pembayaran, workout, dan laporan.
+              </p>
+            </div>
+
+            <div class="flex items-end justify-between gap-3 pt-2 border-t border-white/[0.06]">
+              <p class="text-[10px] tracking-[0.14em] text-muted uppercase">
+                WEB DEVELOPMENT &bull; ADMIN DASHBOARD
+              </p>
+              <!-- GANTI LINK REPO PROYEK 2 DI SINI -->
+              <a
+                href="https://github.com/yels06"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Buka Proyek GymBrut Admin Panel"
+                class="w-9 h-9 rounded-full border border-white/15 group-hover:border-white/40 group-hover:bg-white/10 flex items-center justify-center shrink-0 transition"
+              >
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-offwhite"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. KEAHLIAN UTAMA, TOOLS & TEKNOLOGI, SERTIFIKASI (BENTO GRID)
+         ========================================================= -->
+    <section id="keahlian" class="py-12 scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Panel Kiri (7 Kolom): KEAHLIAN UTAMA -->
+        <div class="lg:col-span-7 editorial-card rounded-2xl p-6 sm:p-8 flex flex-col">
+          <h2 class="text-xs tracking-[0.22em] text-offwhite uppercase font-semibold mb-5">
+            KEAHLIAN UTAMA
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7 flex-1 content-between">
+            <!-- 1. Pengembangan Web -->
+            <div class="flex gap-3.5">
+              <i data-lucide="layout-template" class="w-5 h-5 text-gray-300 shrink-0 mt-0.5"></i>
+              <div>
+                <h3 class="text-xs font-semibold tracking-[0.12em] text-offwhite uppercase">Pengembangan Web</h3>
+                <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                  Membangun antarmuka web modern dan dashboard interaktif dengan HTML, CSS, JavaScript, Vite, dan Streamlit.
+                </p>
+              </div>
+            </div>
+
+            <!-- 2. Manajemen Basis Data -->
+            <div class="flex gap-3.5">
+              <i data-lucide="database" class="w-5 h-5 text-gray-300 shrink-0 mt-0.5"></i>
+              <div>
+                <h3 class="text-xs font-semibold tracking-[0.12em] text-offwhite uppercase">Manajemen Basis Data</h3>
+                <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                  Perancangan skema MySQL 8.0 (1NF&ndash;3NF), stored procedures, triggers, serta backup dan pemulihan data.
+                </p>
+              </div>
+            </div>
+
+            <!-- 3. Machine Learning & Data -->
+            <div class="flex gap-3.5">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-gray-300 shrink-0 mt-0.5"></i>
+              <div>
+                <h3 class="text-xs font-semibold tracking-[0.12em] text-offwhite uppercase">Machine Learning &amp; Data</h3>
+                <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                  Pembersihan data skala besar, klasifikasi, klasterisasi, serta evaluasi model menggunakan Python dan Scikit-Learn.
+                </p>
+              </div>
+            </div>
+
+            <!-- 4. Jaringan Komputer -->
+            <div class="flex gap-3.5">
+              <i data-lucide="router" class="w-5 h-5 text-gray-300 shrink-0 mt-0.5"></i>
+              <div>
+                <h3 class="text-xs font-semibold tracking-[0.12em] text-offwhite uppercase">Jaringan Komputer</h3>
+                <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                  Pemahaman dasar routing, konfigurasi firewall, dan manajemen jaringan berbasis perangkat MikroTik.
+                </p>
+              </div>
+            </div>
+
+            <!-- 5. Pengujian Web Berizin -->
+            <div class="flex gap-3.5">
+              <i data-lucide="globe-lock" class="w-5 h-5 text-gray-300 shrink-0 mt-0.5"></i>
+              <div>
+                <h3 class="text-xs font-semibold tracking-[0.12em] text-offwhite uppercase">Pengujian Web Berizin</h3>
+                <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                  Pemahaman mekanika HTTP, perilaku WAF, serta pengenalan alat uji keamanan web pada target berizin.
+                </p>
+                <a href="#cyber-tools" class="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-offwhite/85 hover:text-white transition">
+                  <span>Lihat galeri foto tools cyber</span>
+                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- 6. Pengembangan & Automasi -->
+            <div class="flex gap-3.5">
+              <i data-lucide="terminal" class="w-5 h-5 text-gray-300 shrink-0 mt-0.5"></i>
+              <div>
+                <h3 class="text-xs font-semibold tracking-[0.12em] text-offwhite uppercase">Pengembangan &amp; Automasi</h3>
+                <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                  Terbiasa bekerja dengan Git/GitHub, lingkungan Linux (WSL Ubuntu), PowerShell, dan skrip automasi.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Kanan (5 Kolom): TOOLS & TEKNOLOGI + SERTIFIKASI & PENDIDIKAN -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+
+          <!-- Kotak Atas: TOOLS & TEKNOLOGI (Logo Asli via Devicon + SVG MikroTik) -->
+          <div class="editorial-card rounded-2xl p-6">
+            <h2 class="text-xs tracking-[0.22em] text-offwhite uppercase font-semibold mb-5">
+              TOOLS &amp; TEKNOLOGI
+            </h2>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-2.5">
+              <!-- Python -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-python-plain colored text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">Python</span>
+              </div>
+
+              <!-- MySQL -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-mysql-original colored text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">MySQL</span>
+              </div>
+
+              <!-- JavaScript -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-javascript-plain colored text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">JavaScript</span>
+              </div>
+
+              <!-- HTML5 -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-html5-plain colored text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">HTML5</span>
+              </div>
+
+              <!-- CSS3 -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-css3-plain colored text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">CSS3</span>
+              </div>
+
+              <!-- Node.js -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-nodejs-plain colored text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">Node.js</span>
+              </div>
+
+              <!-- Vite -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-vitejs-plain colored text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">Vite</span>
+              </div>
+
+              <!-- Streamlit -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-streamlit-plain colored text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">Streamlit</span>
+              </div>
+
+              <!-- Git -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-git-plain colored text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">Git</span>
+              </div>
+
+              <!-- GitHub -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-github-original text-white text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">GitHub</span>
+              </div>
+
+              <!-- VS Code -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-vscode-plain colored text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">VS Code</span>
+              </div>
+
+              <!-- Ubuntu (WSL) -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition">
+                <i class="devicon-ubuntu-plain colored text-lg shrink-0"></i>
+                <span class="text-xs font-medium text-offwhite truncate">Ubuntu</span>
+              </div>
+
+              <!-- MikroTik (Emblem SVG Inline) -->
+              <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 transition col-span-2 sm:col-span-3 lg:col-span-2 xl:col-span-3">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="24" height="24" rx="5" fill="#29323C" />
+                  <path d="M4.5 16.5V7.5L8.7 13L12.9 7.5V16.5" stroke="#F4F5F7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M16 7.5V16.5M19.5 7.5L16 12L19.5 16.5" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="text-xs font-medium text-offwhite">MikroTik RouterOS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kotak Bawah: SERTIFIKASI & PENDIDIKAN -->
+          <div class="editorial-card rounded-2xl p-6">
+            <h2 class="text-xs tracking-[0.22em] text-offwhite uppercase font-semibold mb-4">
+              SERTIFIKASI &amp; PENDIDIKAN
+            </h2>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0">
+                  <i data-lucide="award" class="w-4 h-4 text-gray-200"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-offwhite">Sertifikasi MikroTik</p>
+                  <p class="text-[11px] text-muted mt-0.5">MTCNA &mdash; MikroTik Certified Network Associate</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0">
+                  <i data-lucide="graduation-cap" class="w-4 h-4 text-gray-200"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-offwhite">S1 Teknik Informatika</p>
+                  <p class="text-[11px] text-muted mt-0.5">Universitas Sriwijaya &mdash; Sedang Menempuh</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. BANNER AJAKAN & KONTAK BAWAH
+         ========================================================= -->
+    <section id="kontak" class="py-10 scroll-mt-20">
+      <div class="metallic-banner rounded-2xl border border-white/15 p-7 sm:p-10 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+
+          <!-- Kiri: Judul Besar -->
+          <div class="lg:col-span-4 flex items-start gap-3">
+            <h2 class="font-display font-bold text-5xl sm:text-6xl leading-[0.9] tracking-tight text-offwhite uppercase">
+              MARI<br />BERKOLABORASI<br />BERSAMA
+            </h2>
+            <svg class="w-5 h-5 text-white/90 shrink-0 mt-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+            </svg>
+          </div>
+
+          <!-- Tengah: Ajakan Singkat + Tombol Kirim Email -->
+          <div class="lg:col-span-4">
+            <p class="text-xs sm:text-sm text-gray-200/90 leading-relaxed mb-5">
+              Terbuka untuk kolaborasi proyek, pengembangan web &amp; data, maupun diskusi teknologi.
+            </p>
+            <!-- TAUTAN WHATSAPP UTAMA -->
+            <a
+              href="https://wa.me/6285936552662?text=Halo%20Adiel%2C%20saya%20tertarik%20untuk%20berkolaborasi%20terkait%20proyek."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-silver px-5 py-3 rounded-full text-xs font-semibold tracking-[0.14em] uppercase inline-flex items-center gap-2 transition"
+            >
+              <span>HUBUNGI VIA WHATSAPP</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Kanan: Daftar Kontak -->
+          <div class="lg:col-span-4 space-y-3 text-xs text-gray-300 lg:border-l lg:border-white/15 lg:pl-7">
+            <a
+              href="https://wa.me/6285936552662"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 hover:text-white transition"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4 text-gray-400 shrink-0"></i>
+              <span>WhatsApp (+62 859-3655-2662)</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/adiellzinio.s?gwpx=MTI1OWw5Z2xwd2N1dA=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 hover:text-white transition"
+            >
+              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+              <span>@adiellzinio.s</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyEmail()"
+              class="flex items-center gap-3 hover:text-white transition text-left"
+              title="Klik untuk menyalin email"
+            >
+              <i data-lucide="mail" class="w-4 h-4 text-gray-400 shrink-0"></i>
+              <span id="contact-email">dlsrgh@gmail.com</span>
+            </button>
+
+            <a
+              href="https://github.com/yels06"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 hover:text-white transition"
+            >
+              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </svg>
+              <span>github.com/yels06</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/adiel-zinio-putra-saragih/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 hover:text-white transition"
+            >
+              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>linkedin.com/in/adiel-zinio-putra-saragih</span>
+            </a>
+
+            <div class="flex items-center gap-3">
+              <i data-lucide="map-pin" class="w-4 h-4 text-gray-400 shrink-0"></i>
+              <span>Sumatera Selatan, Indonesia</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       7. FOOTER MINIMALIS
+       ========================================================= -->
+  <footer class="max-w-6xl mx-auto px-5 sm:px-8 py-8 mt-4 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+    <p>&copy; 2026 Adiel Zinio Putra Saragih. Seluruh hak cipta dilindungi.</p>
+
+    <div class="flex items-center gap-3">
+      <span class="text-[10px] tracking-[0.18em] uppercase mr-1">TERHUBUNG</span>
+      <a href="https://wa.me/6285936552662" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="p-2 rounded-lg border border-white/10 hover:border-white/30 hover:text-offwhite transition">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+      </a>
+      <a href="https://www.instagram.com/adiellzinio.s?gwpx=MTI1OWw5Z2xwd2N1dA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2 rounded-lg border border-white/10 hover:border-white/30 hover:text-offwhite transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+        </svg>
+      </a>
+      <a href="https://github.com/yels06" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-2 rounded-lg border border-white/10 hover:border-white/30 hover:text-offwhite transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+          <path d="M9 18c-4.51 2-5-2-7-2" />
+        </svg>
+      </a>
+      <a href="https://www.linkedin.com/in/adiel-zinio-putra-saragih/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-lg border border-white/10 hover:border-white/30 hover:text-offwhite transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+          <rect width="4" height="12" x="2" y="9" />
+          <circle cx="4" cy="4" r="2" />
+        </svg>
+      </a>
+      <button type="button" onclick="copyEmail()" aria-label="Salin Email" class="p-2 rounded-lg border border-white/10 hover:border-white/30 hover:text-offwhite transition">
+        <i data-lucide="mail" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Lightbox Preview Foto Cyber Tools -->
+  <div
+    id="lightbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-4xl rounded-2xl bg-[#131518] border border-white/15 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 flex items-center justify-between gap-4 border-b border-white/[0.08]">
+        <div>
+          <h3 id="lightbox-title" class="text-sm sm:text-base font-semibold text-offwhite"></h3>
+          <p id="lightbox-desc" class="text-xs text-muted mt-0.5"></p>
+        </div>
+        <button
+          id="lightbox-close"
+          type="button"
+          aria-label="Tutup preview foto"
+          class="p-2 rounded-xl border border-white/10 text-muted hover:text-offwhite hover:border-white/30 transition shrink-0"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="bg-[#0a0b0d] flex items-center justify-center min-h-[260px] max-h-[75vh] overflow-auto p-4">
+        <img id="lightbox-img" src="" alt="" class="max-h-[68vh] w-auto rounded-lg object-contain" />
+        <div id="lightbox-empty" class="hidden text-center py-12 px-6">
+          <p class="text-xs font-medium text-offwhite/90">Foto belum ditambahkan</p>
+          <p id="lightbox-path" class="mt-1.5 text-xs font-mono text-muted"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast saat Email Disalin -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 translate-y-4 opacity-0 pointer-events-none transition-all duration-300 bg-[#181b20] border border-white/15 text-offwhite px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gray-200"></i>
+    <span id="toast-message">Email berhasil disalin!</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: Ikon, Menu Mobile, Lightbox Galeri, & Salin Email
+       ========================================================= -->
+  <script>
+    // Inisialisasi ikon Lucide
+    lucide.createIcons();
+
+    // Toggle Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Lightbox Galeri Foto Cyber Tools
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxEmpty = document.getElementById('lightbox-empty');
+    const lightboxPath = document.getElementById('lightbox-path');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.gallery-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const src = card.dataset.lightboxSrc;
+        const title = card.dataset.lightboxTitle;
+        const desc = card.dataset.lightboxDesc;
+
+        lightboxTitle.textContent = title;
+        lightboxDesc.textContent = desc;
+        lightboxImg.classList.remove('hidden');
+        lightboxEmpty.classList.add('hidden');
+        lightboxImg.src = src;
+        lightboxImg.alt = title;
+        lightboxPath.textContent = `Tambahkan gambar di ${src}`;
+
+        lightboxImg.onerror = () => {
+          lightboxImg.classList.add('hidden');
+          lightboxEmpty.classList.remove('hidden');
+        };
+
+        lightboxModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      });
+    });
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (event) => {
+      if (event.target === lightboxModal) {
+        closeLightbox();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+
+    // Fungsi Salin Email dengan fallback aman
+    let toastTimer;
+    function copyEmail() {
+      const emailText = document.getElementById('contact-email').textContent.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = emailText;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+
+      try {
+        document.execCommand('copy');
+        showToast(`Email disalin: ${emailText}`);
+      } catch (err) {
+        showToast(`Email: ${emailText}`);
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
